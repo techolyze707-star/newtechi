@@ -55,7 +55,7 @@ export function generateExcerpt(content, maxLength = 155) {
 export function getCoverImageData(coverImage) {
   if (!coverImage) {
     return {
-      url: '/default-blog-cover.jpg',
+      url: '/og-image.png',
       alt: 'Blog post cover image',
       width: 1200,
       height: 630,
@@ -74,7 +74,7 @@ export function getCoverImageData(coverImage) {
 
   // New format: object with metadata
   return {
-    url: coverImage.url || '/default-blog-cover.jpg',
+    url: coverImage.url || '/og-image.png',
     alt: coverImage.alt || 'Blog post cover image',
     width: coverImage.width || 1200,
     height: coverImage.height || 630,
@@ -101,13 +101,15 @@ export function generateBlogMetadata(blog, slug) {
 
   // Get normalized cover image data
   const coverImageData = getCoverImageData(blog.coverImage);
+  const authorSlug = blog.author?.slug || blog.author?._id;
+  const articleSection = blog.category || blog.tags?.[0] || 'Technology';
 
   return {
     title: `${blog.title}`,
     description: excerpt,
     authors: blog.author ? [{
       name: blog.author.name,
-      url: blog.author.website || `${baseUrl}/authors/${blog.author._id}`
+      url: blog.author.website || `${baseUrl}/authors/${authorSlug}`
     }] : [],
     creator: blog.author?.name,
     publisher: 'Techolyze',
@@ -133,7 +135,6 @@ export function generateBlogMetadata(blog, slug) {
           width: coverImageData.width,
           height: coverImageData.height,
           alt: coverImageData.alt,
-          type: 'image/jpeg',
         }
       ],
       article: {
@@ -141,7 +142,7 @@ export function generateBlogMetadata(blog, slug) {
         modifiedTime: blog.updatedAt || blog.createdAt,
         authors: blog.author ? [blog.author.name] : [],
         tags: blog.tags || [],
-        section: 'Education',
+        section: articleSection,
       }
     },
     twitter: {
@@ -205,9 +206,9 @@ export function generateBlogStructuredData(blog, readingTime) {
         },
         author: blog.author ? {
           '@type': 'Person',
-          '@id': `${baseUrl}/authors/${blog.author._id}#person`,
+          '@id': `${baseUrl}/authors/${blog.author.slug || blog.author._id}#person`,
           name: blog.author.name,
-          url: blog.author.website || `${baseUrl}/authors/${blog.author._id}`,
+          url: blog.author.website || `${baseUrl}/authors/${blog.author.slug || blog.author._id}`,
           image: blog.author.avatar ? {
             '@type': 'ImageObject',
             url: blog.author.avatar,
@@ -232,7 +233,7 @@ export function generateBlogStructuredData(blog, readingTime) {
         mainEntityOfPage: {
           '@id': `${baseUrl}/blogs/${blog.slug}`
         },
-        articleSection: 'Education',
+        articleSection: blog.category || blog.tags?.[0] || 'Technology',
         wordCount: wordCount,
         timeRequired: `PT${readingTime}M`,
         inLanguage: 'en-US',

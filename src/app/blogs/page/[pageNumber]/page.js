@@ -288,12 +288,12 @@ export async function generateMetadata({ params }) {
         title,
         description,
         keywords,
-        url: '/blogs',
+        url: page > 1 ? `/blogs/page/${page}` : '/blogs',
         canonical: page > 1 ? `/blogs/page/${page}` : '/blogs',
         type: 'website',
         images: [
             {
-                url: '/og-blogs.jpg',
+                url: '/og-image.png',
                 width: 1200,
                 height: 630,
                 alt: 'Techolyze Blog - Educational Articles & Tutorials',

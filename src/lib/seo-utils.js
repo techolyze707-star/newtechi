@@ -50,7 +50,7 @@ export function generateDocumentMetadata({
       type,
       images: images.length > 0 ? images : [
         {
-          url: '/og-image.jpg',
+          url: '/og-image.png',
           width: 1200,
           height: 630,
           alt: title,
@@ -61,7 +61,7 @@ export function generateDocumentMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: images.length > 0 ? images : ['/og-image.jpg'],
+      images: images.length > 0 ? images : ['/og-image.png'],
       creator: '@Techolyze',
       site: '@Techolyze',
     },

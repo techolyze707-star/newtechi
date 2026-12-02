@@ -10,7 +10,25 @@ export const metadata = {
     'artificial intelligence analysis',
     'software engineering articles',
     'emerging tech insights'
-  ]
+  ],
+  alternates: {
+    canonical: 'https://techolyze.com/about',
+  },
+  openGraph: {
+    title: 'About Techolyze | Global AI & Technology Insights',
+    description: 'Learn about Techolyze, our editorial review board, technical vetting guidelines, and mission to deliver global insights on Artificial Intelligence, software architecture, and emerging tech.',
+    url: 'https://techolyze.com/about',
+    siteName: 'Techolyze',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'About Techolyze',
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {

@@ -197,7 +197,7 @@ export async function generateMetadata() {
     type: 'website',
     images: [
       {
-        url: '/og-blogs.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Techolyze Blog - Educational Articles & Tutorials',

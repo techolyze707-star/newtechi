@@ -1,9 +1,12 @@
-import { getBlogs } from '@/actions/blogs';
+import { getAllBlogs } from '@/actions/blogs';
+import { getAuthors } from '@/actions/authors';
 
 export const revalidate = 3600; // Regenerate sitemap at most once per hour (ISR)
 
+const STATIC_LAST_MODIFIED = new Date('2026-12-02T00:00:00.000Z');
+
 // Helper function to safely parse dates
-function safeDate(dateValue, fallback = new Date()) {
+function safeDate(dateValue, fallback = STATIC_LAST_MODIFIED) {
   if (!dateValue) return fallback;
 
   const date = new Date(dateValue);
@@ -22,110 +25,131 @@ export default async function sitemap() {
   const staticRoutes = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'daily',
       priority: 0.9,
     },
-
+    {
+      url: `${baseUrl}/about`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/converters`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/converters/qbo-to-iif`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/csv-to-ics`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/yml-to-ini`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/xcal-to-bin`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/bin-to-xcal`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/mgf-to-mzml`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/unicode-to-preeti`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/converters/romanized-to-preeti`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-  
-  
   ];
 
-  // Get all blogs
-  let blogRoutes = [];
-  try {
-    const blogsResult = await getBlogs(1, 100); // Get first 100 blogs
-    if (blogsResult.success && blogsResult.blogs) {
-      blogRoutes = blogsResult.blogs
-        .filter(blog => blog && blog.slug) // Filter out invalid blogs
-        .map((blog) => ({
-          url: `${baseUrl}/blogs/${blog.slug}`,
-          lastModified: safeDate(blog.updatedAt || blog.createdAt),
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        }));
-    }
-  } catch (error) {
-    console.error('Error fetching blogs for sitemap:', error);
-  }
+  // Fetch all published blogs and active authors in parallel
+  const [blogsResult, authorsResult] = await Promise.all([
+    getAllBlogs().catch((error) => {
+      console.error('Error fetching blogs for sitemap:', error);
+      return { success: false, blogs: [] };
+    }),
+    getAuthors().catch((error) => {
+      console.error('Error fetching authors for sitemap:', error);
+      return { success: false, authors: [] };
+    }),
+  ]);
 
-  return [...staticRoutes, ...blogRoutes];
+  const blogRoutes =
+    blogsResult.success && blogsResult.blogs
+      ? blogsResult.blogs
+          .filter((blog) => blog && blog.slug)
+          .map((blog) => ({
+            url: `${baseUrl}/blogs/${blog.slug}`,
+            lastModified: safeDate(blog.updatedAt || blog.createdAt),
+            changeFrequency: 'weekly',
+            priority: 0.7,
+          }))
+      : [];
+
+  const authorRoutes =
+    authorsResult.success && authorsResult.authors
+      ? authorsResult.authors
+          .filter((author) => author && author.slug)
+          .map((author) => ({
+            url: `${baseUrl}/authors/${author.slug}`,
+            lastModified: STATIC_LAST_MODIFIED,
+            changeFrequency: 'monthly',
+            priority: 0.5,
+          }))
+      : [];
+
+  return [...staticRoutes, ...blogRoutes, ...authorRoutes];
 }
