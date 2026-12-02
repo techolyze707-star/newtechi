@@ -25,7 +25,7 @@ export const metadata = generateDocumentMetadata({
   type: "website",
   images: [
     {
-      url: "/og-image.jpg",
+      url: "/og-image.png",
       width: 1200,
       height: 630,
       alt: "Techolyze - AI & Technology Insights and Secure Local File Converters",

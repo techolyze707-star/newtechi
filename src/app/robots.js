@@ -62,8 +62,7 @@ export default function robots() {
         allow: [
           '/_next/static/', // AI bots need CSS/JS to "read" rendered content too
           '/blogs/',
-          '/documents/',
-          '/quiz/',
+          '/converters/',
         ],
         disallow: [
           '/api/',
@@ -89,10 +88,7 @@ export default function robots() {
         disallow: ['/api/', '/admin/'],
       },
     ],
-    sitemap: [
-      `${baseUrl}/sitemap.xml`,
-      `${baseUrl}/academics-sitemap.xml`,
-    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
   };
 }

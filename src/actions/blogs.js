@@ -244,7 +244,7 @@ export async function getAllBlogs() {
     await connectDB();
 
     const blogs = await Blog.find({ published: true })
-      .select('slug')
+      .select('slug updatedAt createdAt')
       .lean();
 
     return {

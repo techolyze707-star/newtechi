@@ -274,7 +274,7 @@ export default async function BlogPostPage({ params }) {
                   </svg>
                 </Link>
               </div>
-              <div className=" gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {relatedBlogs.map((relatedBlog) => (
                   <BlogCard key={relatedBlog._id} blog={relatedBlog} />
                 ))}
