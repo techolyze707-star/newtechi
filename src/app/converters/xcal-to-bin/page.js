@@ -1,4 +1,5 @@
 import XcalToBinConverterClient from '@/components/converters/XcalToBinConverterClient';
+import { BinaryClusterLinks, ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
 
 // Force static generation - prebuilt at build time
 export const dynamic = 'force-static';
@@ -79,6 +80,16 @@ const faqSchema = {
   ],
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://techolyze.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Converters', item: 'https://techolyze.com/converters' },
+    { '@type': 'ListItem', position: 3, name: 'XCAL to BIN Converter', item: pageUrl },
+  ],
+};
+
 export default function Page() {
   return (
     <>
@@ -91,10 +102,17 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
         }}
       />
 
+      <ClusterBreadcrumb currentTitle="XCAL to BIN Converter" />
       <XcalToBinConverterClient />
 
       <section className="g-px pb-20">
@@ -449,6 +467,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <BinaryClusterLinks currentSlug="xcal-to-bin" />
     </>
   );
 }

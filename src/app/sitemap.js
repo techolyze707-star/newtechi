@@ -3,7 +3,7 @@ import { getAuthors } from '@/actions/authors';
 
 export const revalidate = 3600; // Regenerate sitemap at most once per hour (ISR)
 
-const STATIC_LAST_MODIFIED = new Date('2026-12-02T00:00:00.000Z');
+const STATIC_LAST_MODIFIED = new Date('2026-12-13T00:00:00.000Z');
 
 // Helper function to safely parse dates
 function safeDate(dateValue, fallback = STATIC_LAST_MODIFIED) {
@@ -91,6 +91,60 @@ export default async function sitemap() {
     },
     {
       url: `${baseUrl}/converters/bin-to-xcal`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/converters/bin-to-xml`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/converters/xml-to-bin`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/converters/bin-to-hex`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/converters/hex-to-bin`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/converters/bin-to-srec`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/converters/srec-to-bin`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/converters/xcal-to-xml`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/converters/xml-to-xcal`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/converters/bin-to-xdf`,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.8,
