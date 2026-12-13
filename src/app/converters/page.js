@@ -9,6 +9,121 @@ const pageUrl = 'https://techolyze.com/converters';
 // Grouped for better UI/UX and scannability
 const converterCategories = [
   {
+    category: 'Binary, Firmware & ECU Calibration',
+    items: [
+      {
+        title: 'BIN to XML Converter',
+        href: '/converters/bin-to-xml',
+        description: 'Extract .bin files into Structured Parameter XML, HexBlocks XML, or Base64 XML.',
+        icon: (
+          <svg className="w-6 h-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        ),
+      },
+      {
+        title: 'XML to BIN Converter',
+        href: '/converters/xml-to-bin',
+        description: 'Compile Parameter, Table, HexBlock, or Base64 XML back into raw .bin images.',
+        icon: (
+          <svg className="w-6 h-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+        ),
+      },
+      {
+        title: 'BIN to Intel HEX Converter',
+        href: '/converters/bin-to-hex',
+        description: 'Encode raw firmware .bin files into 32-bit Intel HEX (.hex) records.',
+        icon: (
+          <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        ),
+      },
+      {
+        title: 'Intel HEX to BIN Converter',
+        href: '/converters/hex-to-bin',
+        description: 'Decode .hex / .ihex records into padded .bin with line checksum verification.',
+        icon: (
+          <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        ),
+      },
+      {
+        title: 'BIN to SREC Converter',
+        href: '/converters/bin-to-srec',
+        description: 'Convert .bin binaries into Motorola S-Record (.srec / .s19 / S1-S3) files.',
+        icon: (
+          <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+          </svg>
+        ),
+      },
+      {
+        title: 'SREC to BIN Converter',
+        href: '/converters/srec-to-bin',
+        description: 'Decode Motorola S19, S28, S37, and MOT files back into raw .bin images.',
+        icon: (
+          <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        ),
+      },
+      {
+        title: 'BIN to XCAL Converter',
+        href: '/converters/bin-to-xcal',
+        description: 'Reverse convert binary files to XCAL format (Intel HEX or XML).',
+        icon: (
+          <svg className="w-6 h-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+          </svg>
+        ),
+      },
+      {
+        title: 'XCAL to BIN Converter',
+        href: '/converters/xcal-to-bin',
+        description: 'Convert XCAL calibration files to BIN format for tuning workflows.',
+        icon: (
+          <svg className="w-6 h-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        ),
+      },
+      {
+        title: 'XCAL to XML Converter',
+        href: '/converters/xcal-to-xml',
+        description: 'Normalize Intel HEX or legacy .xcal files into clean, structured XML.',
+        icon: (
+          <svg className="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        ),
+      },
+      {
+        title: 'XML to XCAL Converter',
+        href: '/converters/xml-to-xcal',
+        description: 'Compile calibration XML into Intel HEX or Calibration XML .xcal.',
+        icon: (
+          <svg className="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        ),
+      },
+      {
+        title: 'BIN to XDF Generator',
+        href: '/converters/bin-to-xdf',
+        description: 'Auto-detect calibration blocks in .bin images and export TunerPro .xdf.',
+        icon: (
+          <svg className="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
     category: 'Finance & Accounting',
     items: [
       {
@@ -33,26 +148,6 @@ const converterCategories = [
         icon: (
           <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-          </svg>
-        ),
-      },
-      {
-        title: 'XCAL to BIN Converter',
-        href: '/converters/xcal-to-bin',
-        description: 'Convert XCAL calibration files to BIN format for tuning workflows.',
-        icon: (
-          <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-          </svg>
-        ),
-      },
-      {
-        title: 'BIN to XCAL Converter',
-        href: '/converters/bin-to-xcal',
-        description: 'Reverse convert binary files to XCAL format (Intel HEX or XML).',
-        icon: (
-          <svg className="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
           </svg>
         ),
       },
@@ -133,11 +228,18 @@ const converterLinks = allConverters.map((converter, index) => ({
 export const metadata = {
   title: 'Free Online File Converters & Developer Tools | Techolyze',
   description:
-    'Discover our suite of free, secure, browser-based file converters. Convert CSV to ICS, QBO to IIF, YAML to INI, and more instantly with no data uploads.',
+    'Discover our suite of free, secure, browser-based file converters. Convert BIN to XML, BIN to Intel HEX, SREC to BIN, BIN to XDF, XCAL to BIN, CSV to ICS, QBO to IIF, and more with zero data uploads.',
   keywords: [
     'file converters',
     'online converters',
     'browser based conversion tools',
+    'BIN to XML',
+    'XML to BIN',
+    'BIN to HEX',
+    'HEX to BIN',
+    'SREC to BIN',
+    'BIN to XDF',
+    'XCAL to BIN',
     'CSV to ICS',
     'QBO to IIF',
     'YAML to INI',

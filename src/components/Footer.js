@@ -23,6 +23,9 @@ export default function Footer() {
           <Link prefetch={false} href="/blogs" className="hover:text-yellow-400 transition-colors">
             Blog
           </Link>
+          <Link prefetch={false} href="/converters" className="hover:text-yellow-400 transition-colors">
+            Converters
+          </Link>
           <Link prefetch={false} href="/contact" className="hover:text-yellow-400 transition-colors">
             Contact
           </Link>
