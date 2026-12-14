@@ -1,4 +1,6 @@
 import UnicodeToPreetiConverterClient from '@/components/converters/UnicodeToPreetiConverterClient';
+import { ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
+import { SuiteClusterLinks } from '@/components/converters/SuiteClusterLinks';
 
 // Force static generation - prebuilt at build time
 export const dynamic = 'force-static';
@@ -95,6 +97,7 @@ export default function Page() {
         }}
       />
 
+      <ClusterBreadcrumb currentTitle="Unicode to Preeti Converter" />
       <UnicodeToPreetiConverterClient />
 
       <section className="g-px pb-20">
@@ -170,6 +173,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <SuiteClusterLinks suiteKey="nepali" currentSlug="unicode-to-preeti" />
     </>
   );
 }

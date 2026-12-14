@@ -1,5 +1,6 @@
-import Script from 'next/script';
 import CsvToIcsConverterClient from '@/components/converters/CsvToIcsConverterClient';
+import { ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
+import { CalendarClusterLinks } from '@/components/converters/CalendarClusterLinks';
 
 // Force static generation - prebuilt at build time
 export const dynamic = 'force-static';
@@ -49,6 +50,31 @@ const webAppSchema = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://techolyze.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Converters',
+      item: 'https://techolyze.com/converters',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'CSV to ICS Converter',
+      item: pageUrl,
+    },
+  ],
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -83,11 +109,6 @@ const faqSchema = {
 export default function Page() {
   return (
     <>
-      <Script
-        src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"
-        strategy="beforeInteractive"
-      />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -97,13 +118,20 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
         }}
       />
 
+      <ClusterBreadcrumb currentTitle="CSV to ICS Converter" />
       <CsvToIcsConverterClient />
 
-      <section className="g-px pb-20">
+      <section className="g-px pb-12">
         <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-black/20 md:p-8">
           <h2 className="text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
             How to convert a CSV spreadsheet to an ICS calendar file.
@@ -137,7 +165,7 @@ export default function Page() {
             How to import ICS to Google Calendar and Outlook.
           </h2>
           <p className="mt-4 text-sm leading-7 text-neutral-700 dark:text-neutral-200 md:text-base">
-            In Google Calendar, use Settings then Import and select your .ics file. In Outlook, choose Open &
+            In Google Calendar, use Settings then Import and select your .ics file. In Outlook, choose Open &amp;
             Export, then Import/Export and select iCalendar (.ics). Review timezone and duplicates before final
             confirmation.
           </p>
@@ -168,8 +196,8 @@ export default function Page() {
                 Can I leave description or location empty?
               </h3>
               <p className="mt-2">
-                You should map all required fields in this tool flow, but empty values in rows are still allowed
-                and simply produce blank ICS fields.
+                Yes. Only Event Title and Start Date are required—optional columns like Description, Location, and
+                End Date/Time can be skipped or left blank in rows.
               </p>
             </div>
             <div>
@@ -184,6 +212,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <CalendarClusterLinks currentSlug="csv-to-ics" />
     </>
   );
 }

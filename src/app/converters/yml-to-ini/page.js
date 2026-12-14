@@ -1,5 +1,6 @@
-import Script from 'next/script';
 import YmlToIniConverterClient from '@/components/converters/YmlToIniConverterClient';
+import { ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
+import { SuiteClusterLinks } from '@/components/converters/SuiteClusterLinks';
 
 // Force static generation - prebuilt at build time
 export const dynamic = 'force-static';
@@ -80,12 +81,24 @@ const faqSchema = {
   ],
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://techolyze.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Converters', item: 'https://techolyze.com/converters' },
+    { '@type': 'ListItem', position: 3, name: 'YML to INI Converter', item: pageUrl },
+  ],
+};
+
 export default function Page() {
   return (
     <>
-      <Script
-        src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"
-        strategy="beforeInteractive"
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
+        }}
       />
 
       <script
@@ -101,6 +114,7 @@ export default function Page() {
         }}
       />
 
+      <ClusterBreadcrumb currentTitle="YML to INI Converter" />
       <YmlToIniConverterClient />
 
       <section className="g-px pb-20">
@@ -192,6 +206,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <SuiteClusterLinks suiteKey="config" currentSlug="yml-to-ini" />
     </>
   );
 }
