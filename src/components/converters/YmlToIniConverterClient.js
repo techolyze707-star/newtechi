@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import { CONFIG_SAMPLES, convertConfig } from '@/lib/config-codecs';
 
 const TRUST_TEXT = '100% Secure: Your server configurations never leave your browser.';
 
@@ -54,70 +55,7 @@ function flattenObject(objectValue, parentKey = '') {
 }
 
 export function convertToINI(yamlString) {
-  const parser = typeof window !== 'undefined' ? window.jsyaml : null;
-
-  if (!parser || typeof parser.load !== 'function') {
-    throw new Error('YAML parser is still loading. Please wait a moment and try again.');
-  }
-
-  if (!yamlString.trim()) {
-    return '';
-  }
-
-  const parsed = parser.load(yamlString);
-
-  if (parsed === null || parsed === undefined) {
-    return '';
-  }
-
-  if (!isPlainObject(parsed)) {
-    throw new Error('Top-level YAML must be an object with key/value pairs.');
-  }
-
-  const globalPairs = [];
-  const sectionBlocks = [];
-
-  Object.entries(parsed).forEach(([topKey, topValue]) => {
-    if (isPlainObject(topValue)) {
-      const sectionPairs = flattenObject(topValue);
-      const sectionLines = sectionPairs.map(([key, value]) => `${key}=${value}`);
-      sectionBlocks.push(`[${topKey}]\n${sectionLines.join('\n')}`);
-      return;
-    }
-
-    if (Array.isArray(topValue)) {
-      if (topValue.every((item) => !isPlainObject(item) && !Array.isArray(item))) {
-        globalPairs.push([topKey, formatIniValue(topValue)]);
-        return;
-      }
-
-      topValue.forEach((item, index) => {
-        if (isPlainObject(item)) {
-          const sectionName = `${topKey}.${index}`;
-          const sectionPairs = flattenObject(item);
-          const sectionLines = sectionPairs.map(([key, value]) => `${key}=${value}`);
-          sectionBlocks.push(`[${sectionName}]\n${sectionLines.join('\n')}`);
-        } else {
-          globalPairs.push([`${topKey}.${index}`, formatIniValue(item)]);
-        }
-      });
-      return;
-    }
-
-    globalPairs.push([topKey, formatIniValue(topValue)]);
-  });
-
-  const globalLines = globalPairs.map(([key, value]) => `${key}=${value}`);
-  const parts = [];
-
-  if (globalLines.length) {
-    parts.push(globalLines.join('\n'));
-  }
-  if (sectionBlocks.length) {
-    parts.push(sectionBlocks.join('\n\n'));
-  }
-
-  return parts.join('\n\n').trim();
+  return convertConfig(yamlString, 'yml-to-ini').output;
 }
 
 export default function YmlToIniConverterClient() {

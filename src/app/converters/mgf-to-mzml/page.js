@@ -1,4 +1,6 @@
 import MgfToMzmlConverterClient from '@/components/converters/MgfToMzmlConverterClient';
+import { ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
+import { SuiteClusterLinks } from '@/components/converters/SuiteClusterLinks';
 
 // Force static generation - prebuilt at build time
 export const dynamic = 'force-static';
@@ -79,9 +81,25 @@ const faqSchema = {
   ],
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://techolyze.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Converters', item: 'https://techolyze.com/converters' },
+    { '@type': 'ListItem', position: 3, name: 'MGF to mzML Converter', item: pageUrl },
+  ],
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -95,6 +113,7 @@ export default function Page() {
         }}
       />
 
+      <ClusterBreadcrumb currentTitle="MGF to mzML Converter" />
       <MgfToMzmlConverterClient />
 
       <section className="g-px pb-20">
@@ -173,6 +192,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <SuiteClusterLinks suiteKey="proteomics" currentSlug="mgf-to-mzml" />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import RomanizedToPreetiConverterClient from '@/components/converters/RomanizedToPreetiConverterClient';
+import { ClusterBreadcrumb } from '@/components/converters/BinaryClusterLinks';
+import { SuiteClusterLinks } from '@/components/converters/SuiteClusterLinks';
 
 // Force static generation – prebuilt at build time, never re-rendered on server
 export const dynamic = 'force-static';
@@ -251,6 +253,7 @@ export default function RomanizedToPreetiPage() {
       />
 
       {/* Main Converter Tool */}
+      <ClusterBreadcrumb currentTitle="Romanized to Preeti Converter" />
       <RomanizedToPreetiConverterClient />
 
       {/* ── Editorial / SEO Content ── */}
@@ -494,6 +497,8 @@ export default function RomanizedToPreetiPage() {
 
         </div>
       </section>
+
+      <SuiteClusterLinks suiteKey="nepali" currentSlug="romanized-to-preeti" />
     </>
   );
 }
