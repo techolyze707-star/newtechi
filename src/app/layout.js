@@ -56,14 +56,14 @@ export default function RootLayout({ children }) {
         {/* Google Tag Manager */}
 
         {/* End Google Tag Manager */}
-
+        {/* 
         <Script
           src="//scripts.mediavine.com/tags/9de9ab34-1859-43f4-a352-0427dd25af5a.js"
           strategy="afterInteractive"
           async
           data-noptimize="1"
           data-cfasync="false"
-        />
+        /> */}
 
         {/* Organization Structured Data */}
         <Script
@@ -84,13 +84,13 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#0a0a0a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <Script id="grow-me-initializer" strategy="afterInteractive">
+        {/* <Script id="grow-me-initializer" strategy="afterInteractive">
           {`!(function(){window.growMe||((window.growMe=function(e){window.growMe.push(e);}),(window.growMe=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo1Y2I4NGY4OC1jNGVjLTQ0ZDMtOGIwZS1mYzRlYTE3ZDg5YmQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`}
-        </Script>
+        </Script> */}
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-gray-50">
         {/* Google Analytics */}
-        <Script
+        {/* <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4YSDXLWQT3"
           strategy="afterInteractive"
         />
@@ -101,7 +101,7 @@ export default function RootLayout({ children }) {
             gtag('js', new Date());
             gtag('config', 'G-4YSDXLWQT3');
           `}
-        </Script>
+        </Script> */}
 
         <LayoutContent>
           {children}

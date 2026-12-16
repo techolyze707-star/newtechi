@@ -1,10 +1,10 @@
 export default function BlockHeader({ heading, description }) {
     return (
-        <div className="flex flex-col gap-4 items-start max-md:w-[400px] max-sm:w-full">
-            <h1 className="w-full text-4xl font-semibold tracking-tighter text-white leading-[60px] max-md:text-3xl max-md:tracking-tighter max-sm:text-2xl max-sm:tracking-tighter">
+        <div className="flex flex-col gap-4 items-start w-full">
+            <h2 className="w-full text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
                 {heading}
-            </h1>
-            <p className="w-full text-lg tracking-tight leading-7 text-neutral-400 max-md:text-base max-md:tracking-tight max-sm:text-sm max-sm:tracking-tight">
+            </h2>
+            <p className="w-full text-base sm:text-lg tracking-tight leading-relaxed text-neutral-400">
                 {description}
             </p>
         </div>
