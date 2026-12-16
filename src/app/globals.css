@@ -183,6 +183,85 @@ h3 {
   margin: 8px;
 }
 
+/* Dark-mode blog post table overrides (keep admin light-mode .prose table intact) */
+.prose-invert.blog-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  padding-right: 0;
+  border-radius: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #525252 #1f1f1f;
+}
+
+.prose-invert.blog-content table::-webkit-scrollbar {
+  height: 8px;
+}
+
+.prose-invert.blog-content table::-webkit-scrollbar-track {
+  background: #1f1f1f;
+  border-radius: 9999px;
+}
+
+.prose-invert.blog-content table::-webkit-scrollbar-thumb {
+  background: #525252;
+  border-radius: 9999px;
+}
+
+.prose-invert.blog-content table::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+
+.prose-invert.blog-content thead th,
+.prose-invert.blog-content th {
+  background-color: #262626 !important;
+  color: #ffffff !important;
+  border: 1px solid #3f3f46 !important;
+  border-bottom: 2px solid #52525b !important;
+  font-weight: 600 !important;
+  text-align: left;
+  padding: 0.75rem 1rem !important;
+  white-space: nowrap;
+}
+
+.prose-invert.blog-content th p {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.prose-invert.blog-content td {
+  background-color: transparent !important;
+  color: #e5e5e5 !important;
+  border: 1px solid #333333 !important;
+  padding: 0.75rem 1rem !important;
+  white-space: normal;
+  min-width: 160px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.prose-invert.blog-content td:first-child {
+  font-weight: 500;
+  color: #ffffff !important;
+  min-width: 140px;
+}
+
+.prose-invert.blog-content td p {
+  margin: 0 !important;
+}
+
+.prose-invert.blog-content tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.prose-invert.blog-content tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
 .prose img {
   display: block;
   max-width: 100%;

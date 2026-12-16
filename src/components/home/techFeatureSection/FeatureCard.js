@@ -1,10 +1,10 @@
 function FeatureCard({ title, description }) {
   return (
-    <article className="flex flex-col flex-1 gap-5 items-start p-8 rounded-xl border bg-zinc-900 border-neutral-800 max-md:p-6 max-sm:p-5">
-      <h3 className="w-full text-2xl font-medium tracking-tighter leading-9 text-neutral-400 max-md:text-xl max-md:tracking-tight max-sm:text-lg max-sm:tracking-tight">
+    <article className="flex flex-col flex-1 gap-3 items-start p-6 sm:p-8 rounded-xl border bg-zinc-900 border-neutral-800 hover:border-neutral-700 transition-colors">
+      <h3 className="w-full text-lg sm:text-xl font-semibold tracking-tight leading-snug text-white">
         {title}
       </h3>
-      <p className="w-full text-lg tracking-tight leading-7 text-white max-md:text-base max-md:tracking-tight max-sm:text-sm max-sm:tracking-tight">
+      <p className="w-full text-sm sm:text-base tracking-tight leading-relaxed text-neutral-400">
         {description}
       </p>
     </article>

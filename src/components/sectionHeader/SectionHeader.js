@@ -5,16 +5,16 @@ import { useRouter } from "next/navigation";
 
 const SectionHeader = ({ badge, heading, buttonText }) => {
   return (
-    <section className="flex gap-52 items-center py-12 w-full border border-neutral-200 dark:bg-zinc-900 dark:border-neutral-800 max-md:gap-24 max-sm:flex-col max-sm:gap-10 max-sm:py-4">
-      <div className="max-w-6xl mx-auto flex flex-col g-px flex-1 gap-4 justify-center items-start max-sm:w-full">
+    <section className="w-full bg-zinc-900/70 border-y border-neutral-800 py-12 max-sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 justify-center items-start">
         {badge && <Badge>{badge}</Badge>}
 
         <div className="flex justify-between items-center w-full gap-4 flex-wrap">
           <div className="flex-1 min-w-[200px]">
             {heading && (
-              <p className="text-5xl tracking-tighter leading-[57.2px] text-zinc-900 dark:text-white max-md:text-4xl max-sm:text-3xl">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white">
                 {heading}
-              </p>
+              </h2>
             )}
           </div>
 
@@ -29,12 +29,12 @@ const SectionHeader = ({ badge, heading, buttonText }) => {
   );
 };
 
-export const ViewAllButton = ({ text }) => {
+export const ViewAllButton = ({ text, href = "/blogs" }) => {
   const router = useRouter();
   return (
     <button
-      className="flex gap-1 items-center px-5 py-3.5 rounded-lg border bg-white border-neutral-200 text-zinc-800 hover:bg-neutral-100 dark:bg-neutral-900 dark:border-neutral-800 dark:text-neutral-400 max-sm:justify-center max-sm:w-full"
-      onClick={() => router.push("/ai/p/1")}
+      className="flex gap-1 items-center px-5 py-3.5 rounded-lg border bg-neutral-900 border-neutral-800 text-neutral-200 hover:bg-neutral-800 hover:border-yellow-400/40 hover:text-white transition-colors max-sm:justify-center max-sm:w-full"
+      onClick={() => router.push(href)}
     >
       <span className="text-sm tracking-tight leading-5">{text}</span>
       <Image
@@ -50,9 +50,9 @@ export const ViewAllButton = ({ text }) => {
 
 export const Badge = ({ children }) => {
   return (
-    <div className="gap-2.5 px-2 py-1 text-base tracking-tight leading-6 text-zinc-800 bg-zinc-400 rounded dark:text-white dark:bg-zinc-800 max-sm:text-sm max-sm:tracking-tight">
+    <span className="inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 rounded-full">
       {children}
-    </div>
+    </span>
   );
 };
 

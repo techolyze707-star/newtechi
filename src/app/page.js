@@ -7,7 +7,6 @@ import NewsLetter from '@/components/newsletter';
 import SectionHeader from '@/components/sectionHeader/SectionHeader';
 import NewsHero from '@/components/NewsHero';
 import { getCoverImageData } from '@/lib/blog-utils';
-import StatsSection from '@/components/home/StatsSection';
 import FutureTechSection from '@/components/home/techFeatureSection/FutureTechSection';
 
 export default async function Home() {
@@ -112,8 +111,8 @@ export default async function Home() {
 
         </div>
         <SectionHeader
-          heading={"Future Technology Blog"}
-          badge={"FutureTech Features"}
+          heading={"Insights, Research & Converter Tools"}
+          badge={"Techolyze Features"}
         />
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <FutureTechSection />

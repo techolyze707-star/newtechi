@@ -235,14 +235,14 @@ export default async function BlogPostPage({ params }) {
                     dangerouslySetInnerHTML={{ __html: processedContent }}
                     className="prose prose-invert xl:prose-lg max-w-none blog-content
             prose-table:max-w-full
-            prose-td:py-0 prose-td:px-2 prose-a:hover:text-yellow-400 prose-img:rounded-xl"
+            prose-a:hover:text-yellow-400 prose-img:rounded-xl"
                   />
 
                 </div>
               </article>
 
               {/* Author Info - Full version at bottom */}
-              <footer className="mt-12 pt-8 border-t border-white" aria-label="Author information">
+              <footer className="mt-12 pt-8 border-t border-neutral-800" aria-label="Author information">
                 <AuthorInfo author={blog.author} publishedDate={blog.updatedAt || blog.createdAt} />
               </footer>
             </div>
@@ -258,7 +258,7 @@ export default async function BlogPostPage({ params }) {
 
           {/* Explore More / Related Blogs Section */}
           {relatedBlogs.length > 0 && (
-            <section className="mt-20 pt-12 border-t border-white max-sm:px-4" aria-label="Related blog posts">
+            <section className="mt-20 pt-12 border-t border-neutral-800 max-sm:px-4" aria-label="Related blog posts">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                   Explore More
@@ -276,7 +276,7 @@ export default async function BlogPostPage({ params }) {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {relatedBlogs.map((relatedBlog) => (
-                  <BlogCard key={relatedBlog._id} blog={relatedBlog} />
+                  <BlogCard key={relatedBlog._id} blog={relatedBlog} variant="vertical" />
                 ))}
               </div>
             </section>
